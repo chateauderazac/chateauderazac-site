@@ -1,0 +1,6 @@
+---
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home/yybqjyne/chateauderazac.fr/
+    - /bin/mkdir -p $DEPLOYPATH
+    - /bin/cp -R index.html fr og.jpg robots.txt sitemap.xml $DEPLOYPATH
