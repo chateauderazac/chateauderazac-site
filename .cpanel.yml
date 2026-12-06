@@ -3,4 +3,4 @@ deployment:
   tasks:
     - export DEPLOYPATH=/home/yybqjyne/chateauderazac.fr/
     - /bin/mkdir -p $DEPLOYPATH
-    - /bin/cp -R index.html fr images fonts og.jpg robots.txt sitemap.xml llms.txt $DEPLOYPATH
+    - /bin/cp -R index.html contact.php fr images fonts og.jpg robots.txt sitemap.xml llms.txt $DEPLOYPATH

@@ -101,6 +101,7 @@ html{scroll-padding-top:84px}
 .rowgal{max-width:880px;grid-template-columns:repeat(auto-fill,minmax(min(210px,100%),1fr));gap:12px;margin-top:20px}
 .rowgal img{aspect-ratio:4/3;transition:filter .2s var(--ease-out)}
 /* controls: press feedback, quick colour hover */
+.btn:disabled{opacity:.6;cursor:progress}
 .btn{transition:background-color .18s ease,color .18s ease,border-color .18s ease,transform .16s var(--ease-out)}
 .btn:active{transform:scale(.97)}
 .lang a{transition:background-color .18s ease,color .18s ease}
@@ -434,32 +435,31 @@ form{display:grid;gap:18px;max-width:640px}
 label{display:grid;gap:7px;font-weight:500;font-size:14px;letter-spacing:.04em}
 input,textarea,select{font:inherit;font-size:16px;letter-spacing:0;color:var(--ink);background:var(--paper);border:1px solid var(--muted);padding:12px 14px;border-radius:1px;width:100%}
 textarea{min-height:140px;resize:vertical}
-.out{margin-top:22px;max-width:640px;display:none}
-.out pre{white-space:pre-wrap;background:var(--stone);border:1px solid var(--line);padding:18px;font:14.5px/1.55 var(--body);margin:0 0 14px}
-.out.show{display:block}
+.status{margin:14px 0 0;font-size:15px;min-height:1.5em}
+.status.ok{color:var(--leaf);font-weight:500}
+.status.err{color:#9b2c1d;font-weight:500}
+.news .status{flex-basis:100%;margin:0;color:var(--on-green)}
+.news .status.err{color:#ffb4a6}
 </style>
 <section class="block" id="contact">
   <div class="wrap">
     <div class="eyebrow">Contact</div>
     <h2>Écrire à Razac</h2>
-    <p class="lead">Dites-nous ce qui vous amène : une visite, un document sur le passé du domaine, une demande professionnelle ou des nouvelles des gîtes. Écrivez votre message, copiez-le et envoyez-le au domaine par e-mail.</p>
+    <p class="lead">Dites-nous ce qui vous amène : une visite, un document sur le passé du domaine, une demande professionnelle ou des nouvelles des gîtes. Écrivez votre message ci-dessous : il arrive directement au domaine.</p>
     <p class="follow">Suivez les travaux au jour le jour : <a href="https://www.instagram.com/chateauderazac" rel="noopener">Instagram @chateauderazac</a>, <a href="https://www.facebook.com/chateauderazac" rel="noopener">Facebook</a> et <a href="https://www.youtube.com/@chateauderazac" rel="noopener">YouTube</a>.</p>
     <p class="direct"><span>Ou écrivez directement à</span> <a href="mailto:info@chateauderazac.fr">info@chateauderazac.fr</a></p>
     <form id="f" novalidate>
-      <label for="n"><span>Votre nom</span><input id="n" autocomplete="name"></label>
-      <label for="e"><span>Votre e-mail</span><input id="e" type="email" autocomplete="email"></label>
+      <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+      <label for="n"><span>Votre nom</span><input id="n" name="name" autocomplete="name" required></label>
+      <label for="e"><span>Votre e-mail</span><input id="e" name="email" type="email" autocomplete="email" required></label>
       <label for="s"><span>Objet</span>
-        <select id="s"><option>Demande générale</option><option>Visite ou presse</option><option>Documents d’archives</option><option>Artisans et fournisseurs</option><option>Gîtes et courts séjours</option></select>
+        <select id="s" name="subject"><option>Demande générale</option><option>Visite ou presse</option><option>Documents d’archives</option><option>Artisans et fournisseurs</option><option>Gîtes et courts séjours</option></select>
       </label>
-      <label for="m">Message<textarea id="m"></textarea></label>
-      <div><button class="btn" type="submit">Préparer mon message</button></div>
+      <label for="m">Message<textarea id="m" name="message" required></textarea></label>
+      <div><button class="btn" type="submit">Envoyer le message</button></div>
+      <p class="status" id="fs" role="status" aria-live="polite"></p>
     </form>
-    <div class="out" id="out" aria-live="polite">
-      <pre id="txt"></pre>
-      <a class="btn" id="mt" href="mailto:info@chateauderazac.fr">Ouvrir dans ma messagerie</a> <button class="btn alt" id="cp" type="button">Copier le message</button>
-      <p id="cpn" style="margin-top:12px;font-size:14px;color:var(--muted)">Or copy it and send it to info@chateauderazac.fr.</p>
-    </div>
-  </div>
+      </div>
 </section>
 
 <style>
@@ -490,8 +490,9 @@ footer .social{display:flex;gap:22px;letter-spacing:.12em;text-transform:upperca
       <p>Un e-mail de temps en temps : ce qui a avancé sur le chantier, les nouvelles vidéos et ce que nous avons découvert sur l’histoire du château. Pas de spam, désinscription à tout moment.</p>
     </div>
     <form id="nf" novalidate>
-      <input id="ne" type="email" autocomplete="email" aria-label="E-mail" placeholder="vous@exemple.fr">
+      <input id="ne" name="email" type="email" autocomplete="email" required aria-label="E-mail" placeholder="vous@exemple.fr">
       <button class="btn" type="submit">M’inscrire</button>
+      <p class="status" id="ns" role="status" aria-live="polite"></p>
     </form>
   </div>
 </section>
@@ -505,36 +506,21 @@ footer .social{display:flex;gap:22px;letter-spacing:.12em;text-transform:upperca
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo"><button type="button" aria-label="Fermer">×</button><img decoding="async" alt=""><p></p></div>
 <script>
 (function(){
-  var L='fr';
-  var D={
-    en:{subj:'Subject: ',from:'From: ',name:'(name)',email:'(email)',msg:'(message)',cp:'Or copy it and send it to info@chateauderazac.fr.',ok:'Copied.',blk:'Copy was blocked. Select the text above and copy it by hand.'},
-    fr:{subj:'Objet : ',from:'De : ',name:'(nom)',email:'(e-mail)',msg:'(message)',cp:'Ou copiez-le et envoyez-le à info@chateauderazac.fr.',ok:'Copié.',blk:'La copie a été bloquée. Sélectionnez le texte ci-dessus et copiez-le à la main.'}
-  };
-  var f=document.getElementById('f'),out=document.getElementById('out'),txt=document.getElementById('txt'),cp=document.getElementById('cp'),note=document.getElementById('cpn');
-  note.textContent=D['fr'].cp;
-  f.addEventListener('submit',function(ev){
-    ev.preventDefault();
-    var d=D[L],
-        n=document.getElementById('n').value.trim()||d.name,
-        e=document.getElementById('e').value.trim()||d.email,
-        sel=document.getElementById('s'),
-        s=sel.options[sel.selectedIndex].textContent,
-        m=document.getElementById('m').value.trim()||d.msg;
-    txt.textContent=d.subj+s+'\n'+d.from+n+' <'+e+'>\n\n'+m;
-    document.getElementById('mt').href='mailto:info@chateauderazac.fr?subject='+encodeURIComponent(s)+'&body='+encodeURIComponent(d.from+n+' <'+e+'>\n\n'+m);
-    out.className='out show';
-  });
-  document.getElementById('nf').addEventListener('submit',function(ev){
-    ev.preventDefault();
-    var a=document.getElementById('ne').value.trim();
-    var sub=L==='fr'?'Notes de restauration : inscription':'Restoration notes: sign me up';
-    var body=(L==='fr'?'Merci de m\u2019ajouter \u00e0 la liste : ':'Please add me to the list: ')+a;
-    window.location.href='mailto:info@chateauderazac.fr?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(body);
-  });
-  cp.addEventListener('click',function(){
-    try{navigator.clipboard.writeText(txt.textContent).then(function(){note.textContent=D[L].ok;},function(){note.textContent=D[L].blk;});}
-    catch(x){note.textContent=D[L].blk;}
-  });
+  var L='fr',T0=Date.now();
+  var M={sending:'Envoi…',ok:'Merci. Votre message a bien été envoyé et nous vous répondrons par e-mail.',err:'Désolé, l’envoi a échoué. Écrivez-nous plutôt à info@chateauderazac.fr.',bad:'Indiquez votre adresse e-mail et un message.',nok:'Merci. Vous êtes inscrit(e).',nbad:'Indiquez une adresse e-mail valide.'};
+  function send(form,type,status,okMsg,badMsg,reset){
+    var btn=form.querySelector('button[type=submit]'),label=btn.textContent;
+    if(!form.checkValidity()){status.textContent=badMsg;status.className='status err';var bad=form.querySelector(':invalid');if(bad)bad.focus();return;}
+    var fd=new FormData(form);fd.append('type',type);fd.append('lang',L);fd.append('t',T0);
+    btn.disabled=true;btn.textContent=M.sending;status.textContent='';status.className='status';
+    fetch('/contact.php',{method:'POST',body:fd}).then(function(r){return r.json().catch(function(){return{ok:false};});}).then(function(j){
+      if(j.ok){status.textContent=okMsg;status.className='status ok';reset();}
+      else{status.textContent=M.err;status.className='status err';}
+    }).catch(function(){status.textContent=M.err;status.className='status err';}).then(function(){btn.disabled=false;btn.textContent=label;});
+  }
+  var f=document.getElementById('f'),nf=document.getElementById('nf');
+  f.addEventListener('submit',function(ev){ev.preventDefault();send(f,'contact',document.getElementById('fs'),M.ok,M.bad,function(){f.reset();});});
+  nf.addEventListener('submit',function(ev){ev.preventDefault();send(nf,'notes',document.getElementById('ns'),M.nok,M.nbad,function(){nf.reset();});});
 })();
 
 (function(){
