@@ -5,7 +5,7 @@ The site is plain HTML. There is no build step. Edit the files, push to GitHub, 
 ## Files
 
 - `index.html` is the English page, served at `/`.
-- `fr/index.html` is the French page, served at `/fr/`. Every change to one page needs the matching change on the other.
+- `fr/index.html` is the French page, served at `/fr/`; `de/index.html` is German, at `/de/`; `nl/index.html` is Dutch, at `/nl/`. Every change to one page needs the matching change on all four.
 - `images/` holds the photos (WebP). `fonts/` holds the self-hosted fonts.
 - `contact.php` sends the contact and newsletter forms to info@chateauderazac.fr. Do not remove it.
 - `robots.txt`, `sitemap.xml`, `llms.txt` and `og.jpg` support search engines and AI tools. Update `llms.txt` and the JSON-LD block in each page when facts change.
@@ -16,7 +16,7 @@ The site is plain HTML. There is no build step. Edit the files, push to GitHub, 
 - Headings use Cormorant Garamond and body text uses Figtree. Do not change the fonts.
 - Show the restoration building by building, with real dated photos. Use WebP, about 800 px wide, and add alt text in the language of the page.
 - Dating of the château is "thought to be", not certain: square tower 17th century, middle section 16th century, large right-hand part 18th century. The chapel is remains only, and the rebuild is a proposal to the Bâtiments de France that is not approved.
-- Keep the English and French pages in step and the French natural. A French speaker should proofread new French text.
+- Keep the English, French, German and Dutch pages in step. A native speaker should proofread new French, German and Dutch text; the German and Dutch were translated by Claude and have not yet been proofread.
 
 ## Working with Claude
 

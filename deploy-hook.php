@@ -6,7 +6,7 @@ header('Cache-Control: no-store');
 
 const REPO   = '/home/yybqjyne/repositories/chateauderazac-site';
 const TARGET = '/home/yybqjyne/chateauderazac.fr';
-const FILES  = ['index.html','contact.php','deploy-hook.php','fr','images','fonts','og.jpg','robots.txt','sitemap.xml','llms.txt'];
+const FILES  = ['index.html','contact.php','deploy-hook.php','fr','de','nl','images','fonts','og.jpg','robots.txt','sitemap.xml','llms.txt'];
 
 $disabled = array_map('trim', explode(',', (string)ini_get('disable_functions')));
 $canExec  = function_exists('exec') && !in_array('exec', $disabled, true);

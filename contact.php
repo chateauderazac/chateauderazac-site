@@ -22,7 +22,7 @@ if (count($hits) >= 5) out(false, 429);
 $hits[] = time(); @file_put_contents($key, json_encode(array_values($hits)));
 
 $type  = ($_POST['type'] ?? 'contact') === 'notes' ? 'notes' : 'contact';
-$lang  = ($_POST['lang'] ?? 'en') === 'fr' ? 'fr' : 'en';
+$lang  = in_array(($_POST['lang'] ?? 'en'), ['fr','de','nl'], true) ? $_POST['lang'] : 'en';
 $email = clean($_POST['email'] ?? '', 200);
 if (!filter_var($email, FILTER_VALIDATE_EMAIL)) out(false, 422);
 
