@@ -77,6 +77,15 @@ p{max-width:64ch;margin:0 0 1.1em}
 </style>
 <style>html[lang=fr] header .wrap{gap:8px 16px}html[lang=fr] .brand{font-size:21px;gap:10px}html[lang=fr] nav{gap:4px 13px;letter-spacing:.05em;font-size:12px}</style>
 <style id="polish">
+.socials{display:flex;gap:12px;list-style:none;margin:0;padding:0}
+.socials a{display:grid;place-items:center;width:48px;height:48px;border:1.5px solid var(--leaf);border-radius:50%;color:var(--leaf);transition:background-color .18s ease,color .18s ease,transform .16s var(--ease-out)}
+.socials a:active{transform:scale(.94)}
+.socials svg{width:22px;height:22px}
+@media (hover:hover) and (pointer:fine){.socials a:hover{background:var(--leaf);color:#fff}}
+.follow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px}
+footer .socials a{border-color:rgba(238,240,234,.5);color:var(--on-green)}
+@media (hover:hover) and (pointer:fine){footer .socials a:hover{background:var(--on-green);color:var(--green)}}
+
 :root{--ease-out:cubic-bezier(.23,1,.32,1)}
 h1,h2,h3,h4{text-wrap:balance}
 p,li{text-wrap:pretty}
@@ -446,7 +455,7 @@ textarea{min-height:140px;resize:vertical}
     <div class="eyebrow">Contact</div>
     <h2>Write to Razac</h2>
     <p class="lead">Tell us what brings you: a visit, a record of the estate's past, a trade enquiry or news of the cottages. Write your message below and it goes straight to the estate.</p>
-    <p class="follow">Follow the work as it happens: <a href="https://www.instagram.com/chateauderazac" rel="noopener">Instagram @chateauderazac</a>, <a href="https://www.facebook.com/chateauderazac" rel="noopener">Facebook</a> and <a href="https://www.youtube.com/@chateauderazac" rel="noopener">YouTube</a>.</p>
+    <div class="follow"><span>Follow the work as it happens:</span><ul class="socials"><li><a href="https://www.instagram.com/chateauderazac" rel="noopener" aria-label="Instagram @chateauderazac" title="Instagram @chateauderazac"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg></a></li><li><a href="https://www.facebook.com/chateauderazac" rel="noopener" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M13.6 21v-7.6h2.6l.4-3h-3V8.5c0-.9.3-1.5 1.6-1.5h1.6V4.3c-.3 0-1.2-.1-2.4-.1-2.4 0-4 1.4-4 4.1v2.1H7.800v3h2.600V21z"/></svg></a></li><li><a href="https://www.youtube.com/@chateauderazac" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="2.8" y="5.5" width="18.4" height="13" rx="4"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor"/></svg></a></li></ul></div>
     <p class="direct"><span>Or write directly to</span> <a href="mailto:info@chateauderazac.fr">info@chateauderazac.fr</a></p>
     <form id="f" novalidate>
       <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
@@ -499,7 +508,7 @@ footer .social{display:flex;gap:22px;letter-spacing:.12em;text-transform:upperca
 <footer>
   <div class="wrap">
     <div class="fbrand"><span class="logo" role="img" aria-label="Château de Razac logo"></span><div><div class="fb">Château de Razac</div><p>Near Thiviers, Dordogne, France</p></div></div>
-    <div class="social"><a href="https://www.instagram.com/chateauderazac" rel="noopener">Instagram</a><a href="https://www.facebook.com/chateauderazac" rel="noopener">Facebook</a><a href="https://www.youtube.com/@chateauderazac" rel="noopener">YouTube</a></div>
+    <ul class="socials"><li><a href="https://www.instagram.com/chateauderazac" rel="noopener" aria-label="Instagram @chateauderazac" title="Instagram @chateauderazac"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg></a></li><li><a href="https://www.facebook.com/chateauderazac" rel="noopener" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M13.6 21v-7.6h2.6l.4-3h-3V8.5c0-.9.3-1.5 1.6-1.5h1.6V4.3c-.3 0-1.2-.1-2.4-.1-2.4 0-4 1.4-4 4.1v2.1H7.800v3h2.600V21z"/></svg></a></li><li><a href="https://www.youtube.com/@chateauderazac" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="2.8" y="5.5" width="18.4" height="13" rx="4"/><path d="M10 9.2v5.6l4.8-2.8z" fill="currentColor"/></svg></a></li></ul>
   </div>
 </footer>
 
