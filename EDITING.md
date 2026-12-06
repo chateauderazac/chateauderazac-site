@@ -26,12 +26,12 @@ The site is plain HTML. There is no build step. Edit the files, push to GitHub, 
 
 ## Publishing
 
-Pushing to GitHub does not by itself update the live site, unless automatic publishing has been set up (ask John). To publish by hand:
+Publishing is automatic. When a change is pushed to the `main` branch on GitHub, a webhook calls `deploy-hook.php` on the server, which pulls the new files and copies them live within a few seconds. Refresh https://chateauderazac.fr/ to check.
 
-1. Log in to cPanel (https://s915.lon1.mysecurecloudhost.com:2083), then Git Version Control, then Manage next to `chateauderazac-site`.
-2. Open the Pull or Deploy tab.
-3. Press **Update from Remote**, wait a few seconds, then press **Deploy HEAD Commit**.
-4. Open https://chateauderazac.fr/ and https://chateauderazac.fr/fr/ and press refresh to check the change.
+If a change does not appear after a minute:
+
+1. In GitHub, open the repository, then Settings, Webhooks, and look at Recent Deliveries for errors.
+2. Or publish by hand: log in to cPanel (https://s915.lon1.mysecurecloudhost.com:2083), open Git Version Control, then Manage, then Pull or Deploy. Press **Update from Remote**, wait a few seconds, then press **Deploy HEAD Commit**.
 
 ## Do not touch
 
