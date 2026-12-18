@@ -9,6 +9,7 @@
 - [Nederlandse pagina](https://chateauderazac.fr/nl/): the same content in Dutch.
 - [History of Razac](https://chateauderazac.fr/history/): the château's history from its archives, 1348 to today.
 - [Histoire de Razac](https://chateauderazac.fr/fr/histoire/): the same history in French.
+- [Geschichte von Razac](https://chateauderazac.fr/de/geschichte/) and [Geschiedenis van Razac](https://chateauderazac.fr/nl/geschiedenis/): the same history in German and Dutch.
 
 ## Key facts
 - Location: near Thiviers, Dordogne, France.

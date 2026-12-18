@@ -6,7 +6,7 @@ The site is plain HTML. There is no build step. Edit the files, push to GitHub, 
 
 - `index.html` is the English page, served at `/`.
 - `fr/index.html` is the French page, served at `/fr/`; `de/index.html` is German, at `/de/`; `nl/index.html` is Dutch, at `/nl/`. Every change to one page needs the matching change on all four.
-- `history/index.html` (English, at `/history/`) and `fr/histoire/index.html` (French, at `/fr/histoire/`) are the history page, written from the archive transcriptions. They reuse the main page's header, footer and styles; German and Dutch visitors are linked to the English page. A new top-level folder must also be added to `FILES` in `deploy-hook.php`.
+- `history/index.html` (English, at `/history/`) and `fr/histoire/index.html` (French, at `/fr/histoire/`), `de/geschichte/index.html` (German) and `nl/geschiedenis/index.html` (Dutch) are the history page, written from the archive transcriptions. They reuse the main page's header, footer and styles; German and Dutch visitors are linked to the English page. A new top-level folder must also be added to `FILES` in `deploy-hook.php`.
 - `images/` holds the photos (WebP). `fonts/` holds the self-hosted fonts.
 - `contact.php` sends the contact and newsletter forms to info@chateauderazac.fr. Do not remove it.
 - `robots.txt`, `sitemap.xml`, `llms.txt` and `og.jpg` support search engines and AI tools. Update `llms.txt` and the JSON-LD block in each page when facts change.
