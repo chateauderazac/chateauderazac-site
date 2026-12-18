@@ -16,7 +16,7 @@ The site is plain HTML. There is no build step. Edit the files, push to GitHub, 
 
 - Headings use Cormorant Garamond and body text uses Figtree. Do not change the fonts.
 - Show the restoration building by building, with real dated photos. Use WebP, about 800 px wide, and add alt text in the language of the page.
-- Dating of the château is "thought to be", not certain: square tower 17th century, middle section 16th century, large right-hand part 18th century. The chapel is remains only, and the rebuild is a proposal to the Bâtiments de France that is not approved.
+- Dating of the château is "thought to be", not certain: square tower 17th century, middle section 16th century, large right-hand part 19th century. The chapel is remains only, and the rebuild is a proposal to the Bâtiments de France that is not approved.
 - Keep the English, French, German and Dutch pages in step. A native speaker should proofread new French, German and Dutch text; the German and Dutch were translated by Claude and have not yet been proofread.
 
 ## Working with Claude
