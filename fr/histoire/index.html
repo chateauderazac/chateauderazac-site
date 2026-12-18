@@ -301,6 +301,10 @@ footer .social{display:flex;gap:22px;letter-spacing:.12em;text-transform:upperca
 .tl li::before{content:"";position:absolute;left:-7px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--brass)}
 .tl b{font-family:var(--display);font-size:21px;font-weight:600;flex:none;width:5.4em}
 .hist .src{font-size:14px;color:var(--muted);margin-top:14px}
+.line{display:flex;flex-wrap:wrap;align-items:center;gap:8px 6px;margin:26px 0 8px;font-size:14px}
+.line span{border:1px solid var(--line);border-top:3px solid var(--brass);background:var(--paper);padding:8px 12px;line-height:1.3}
+.line span b{display:block;font-family:var(--display);font-size:19px;font-weight:600}
+.line i{color:var(--brass);font-style:normal;font-size:18px}
 .hist .back{margin-top:40px}
 @media (max-width:520px){.tl b{width:auto;min-width:3.3em;font-size:19px}}
 </style>
@@ -332,7 +336,12 @@ footer .social{display:flex;gap:22px;letter-spacing:.12em;text-transform:upperca
     <p>L'acquéreur est Marguerite Le Comte, veuve de Mathurin Noël, d'une famille thibérienne d'hommes de loi, de juges et d'apothicaires. En décembre, elle donne Razac à son fils, Jacques Noël, qui prend le titre de seigneur de Razac.</p>
     <p>La ville n'est pas impressionnée. En 1742, le syndic de Thiviers écrit que Jacques Noël « se qualifie écuyer, et il est roturier s'il en fut jamais », et l'oblige à payer la taille. En 1761, Jacques Noël attaque en justice son voisin, qui a abattu les arbres du talus de son champ de Combe Noire, au village de Razac. En 1780, Razac appartient à son petit-fils, Pierre Théodore Noël du Peyrat, alors étudiant en droit à Paris.</p>
     <figure class="doc"><img decoding="async" loading="lazy" src="/images/archive-1761-combe-noire-petition.webp" width="800" height="1067" alt="Requête manuscrite de 1761 de Jacques Noël, seigneur de Razac, au sujet des arbres coupés à Combe Noire"><figcaption>La requête de Jacques Noël au maître particulier des Eaux et Forêts de Guyenne, en 1761, au sujet des arbres coupés à Combe Noire.<span>Archives départementales de la Dordogne, 2 E 1853/207</span></figcaption></figure>
-    <p>Selon le dictionnaire des châteaux du Périgord de Guy Penaud, les propriétaires suivants furent notamment les familles Lupel et Choiseul-Gouffier. Le château fut restauré au XIX<sup>e</sup> siècle.</p>
+
+    <h2>Deux siècles et demi dans une même famille</h2>
+    <p>Pierre Théodore Noël du Payrat traverse la Révolution et siège pour la Dordogne au Conseil des Cinq-Cents. À sa mort en 1832, Razac passe à son fils Armand Philibert, puis à sa petite-fille Louise Aline Noël du Payrat. En 1844, elle épouse Édouard de Louvel-Lupel, et les Lupel font de Razac leur demeure en Périgord. Le château est restauré au XIX<sup>e</sup> siècle.</p>
+    <p>Des Lupel, Razac passe par mariage à la famille de Vigneral. Le comte Théobald de Vigneral, ingénieur et résistant pendant la Seconde Guerre mondiale, meurt au château de Razac en 1979. Sa famille le conserve jusqu'en 2002 : c'est alors la première vente hors de la famille depuis l'achat de Marguerite Le Comte en 1741. Nous l'avons acquis en 2024.</p>
+    <div class="line" aria-label="La transmission de Razac de 1741 à 2002"><span><b>Le Comte</b>1741</span><i>→</i><span><b>Noël</b>1741</span><i>→</i><span><b>Noël du Payrat</b>1780</span><i>→</i><span><b>Lupel</b>1844</span><i>→</i><span><b>Vigneral</b>XX<sup>e</sup> s.</span><i>→</i><span><b>Vente</b>2002</span></div>
+
 
     <h2>Razac aujourd'hui</h2>
     <p>Aujourd'hui, nous restaurons Razac bâtiment par bâtiment. La tour carrée daterait du XVII<sup>e</sup> siècle, la partie centrale du XVI<sup>e</sup> et la grande aile de droite du XVIII<sup>e</sup>. De la chapelle autorisée en 1649, il ne reste que des vestiges ; une reconstruction a été proposée aux Bâtiments de France mais n'est pas encore approuvée. <a href="/fr/#restoration">Suivre la restauration</a>.</p>
@@ -351,11 +360,14 @@ footer .social{display:flex;gap:22px;letter-spacing:.12em;text-transform:upperca
       <li><b>1741</b> Razac est vendu aux enchères et passe à la famille Noël.</li>
       <li><b>1780</b> Pierre Théodore Noël du Peyrat hérite de Razac.</li>
       <li><b>XIX<sup>e</sup> s.</b> Restauration du château.</li>
-      <li><b>Aujourd'hui</b> La restauration est en cours.</li>
+      <li><b>1844</b> Louise Aline Noël du Payrat épouse Édouard de Louvel-Lupel.</li>
+      <li><b>1979</b> Le comte Théobald de Vigneral meurt à Razac.</li>
+      <li><b>2002</b> Première vente hors de la famille depuis 1741.</li>
+      <li><b>2024</b> Nous achetons Razac et commençons la restauration.</li>
     </ul>
 
     <h2>Sources</h2>
-    <p class="src">Archives départementales de la Dordogne, Périgueux : 2 E 1853/207, 2 E 1853/774, 2 E 1853/775 et 2 E 1335. Les documents présentés sur cette page sont reproduits d'après ces fonds, avec nos remerciements aux Archives départementales de la Dordogne. Rôles gascons (The National Archives, Londres, C 61/60). Guy Penaud, <i>Dictionnaire des châteaux du Périgord</i>. Si vous en savez plus sur Razac, <a href="/fr/#contact">écrivez-nous</a>.</p>
+    <p class="src">Archives départementales de la Dordogne, Périgueux : 2 E 1853/207, 2 E 1853/774, 2 E 1853/775 et 2 E 1335. Les documents présentés sur cette page sont reproduits d'après ces fonds, avec nos remerciements aux Archives départementales de la Dordogne. Rôles gascons (The National Archives, Londres, C 61/60). Guy Penaud, <i>Dictionnaire des châteaux du Périgord</i>. Généalogies publiées des familles Noël du Payrat et de Vigneral. Nos titres de propriété pour les propriétaires depuis 2002. Si vous en savez plus sur Razac, <a href="/fr/#contact">écrivez-nous</a>.</p>
     <p class="back"><a class="btn" href="/fr/#heritage">Retour au domaine</a></p>
   </div>
 </section>
